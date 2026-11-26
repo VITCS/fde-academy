@@ -10,9 +10,18 @@ export function readProjectFile(projectDir: string, file: string): string {
 }
 
 export function langFor(file: string): string {
+  const base = path.basename(file);
   const ext = path.extname(file).slice(1);
-  if (file.endsWith(".env.example") || file.endsWith(".gitignore")) return "ini";
-  return ({ ts: "ts", tsx: "tsx", json: "json", md: "md", mjs: "js" } as Record<string, string>)[ext] ?? "text";
+  if (base === "Dockerfile") return "dockerfile";
+  if (base === "Makefile") return "makefile";
+  if (base.endsWith(".env.example") || base === ".gitignore") return "ini";
+  if (base.endsWith(".env")) return "bash"; // shell-style KEY=value files
+  const byExt: Record<string, string> = {
+    ts: "ts", tsx: "tsx", js: "js", mjs: "js", json: "json", md: "md",
+    sh: "bash", yaml: "yaml", yml: "yaml", tpl: "yaml", tf: "hcl", hcl: "hcl", tfvars: "hcl",
+    example: "hcl", // terraform.tfvars.example
+  };
+  return byExt[ext] ?? "text";
 }
 
 /** Count lines so learners know how much they're about to type. */

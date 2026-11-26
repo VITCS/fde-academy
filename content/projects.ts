@@ -26,10 +26,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-01-sso-agent-broker",
     minutes: 150,
   },
-  ...Array.from({ length: 11 }, (_, i): ProjectMeta => ({
-    number: i + 2,
-    slug: `project-${i + 2}`,
-    title: `Project ${i + 2}`,
+  {
+    number: 2,
+    slug: "one-click-air-gapped-helm-deployer",
+    title: "One-Click Air-Gapped Helm Deployer",
+    summary:
+      "Terraform/Helm scripts deploying the full AI stack (DB, Vector Store, LLM) into an isolated VPC with zero public egress.",
+    shows: "You can deploy to banks, hospitals, and governments that ban public cloud APIs.",
+    tags: ["Helm", "Terraform", "Kubernetes", "EKS", "Air-gap", "llama.cpp", "Qdrant"],
+    status: "live",
+    dir: "02-airgapped-helm-deployer",
+    repo: "fde-02-airgapped-helm-deployer",
+    minutes: 240,
+  },
+  ...Array.from({ length: 10 }, (_, i): ProjectMeta => ({
+    number: i + 3,
+    slug: `project-${i + 3}`,
+    title: `Project ${i + 3}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],
