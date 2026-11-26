@@ -20,7 +20,7 @@ export function langFor(file: string): string {
     ts: "ts", tsx: "tsx", js: "js", mjs: "js", json: "json", md: "md",
     sh: "bash", yaml: "yaml", yml: "yaml", tpl: "yaml", tf: "hcl", hcl: "hcl", tfvars: "hcl",
     example: "hcl", // terraform.tfvars.example
-    py: "python", toml: "toml", cpy: "cobol", cbl: "cobol",
+    py: "python", toml: "toml", cpy: "cobol", cbl: "cobol", sql: "sql", html: "html",
   };
   return byExt[ext] ?? "text";
 }

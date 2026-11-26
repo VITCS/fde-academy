@@ -6,12 +6,14 @@ import { liveProjects, projectBySlug } from "@/content/projects";
 import Project01, { toc as toc01 } from "@/content/tutorials/project-01";
 import Project02, { toc as toc02 } from "@/content/tutorials/project-02";
 import Project03, { toc as toc03 } from "@/content/tutorials/project-03";
+import Project04, { toc as toc04 } from "@/content/tutorials/project-04";
 
 // Register each finished tutorial here as new projects are added.
 const tutorials = {
   "enterprise-sso-agent-delegation-broker": { Component: Project01, toc: toc01 },
   "one-click-air-gapped-helm-deployer": { Component: Project02, toc: toc02 },
   "unstructured-legacy-ingestor": { Component: Project03, toc: toc03 },
+  "row-level-secure-rag-engine": { Component: Project04, toc: toc04 },
 } as const;
 
 export function generateStaticParams() {

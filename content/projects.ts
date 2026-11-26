@@ -52,10 +52,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-03-legacy-ingestor",
     minutes: 300,
   },
-  ...Array.from({ length: 9 }, (_, i): ProjectMeta => ({
-    number: i + 4,
-    slug: `project-${i + 4}`,
-    title: `Project ${i + 4}`,
+  {
+    number: 4,
+    slug: "row-level-secure-rag-engine",
+    title: "Row-Level Secure RAG Engine",
+    summary:
+      "A retrieval pipeline enforcing document-level RBAC inside PostgreSQL, so a junior employee's query physically cannot retrieve executive M&A chunks.",
+    shows: "You prevent catastrophic internal data leaks at the retrieval layer.",
+    tags: ["PostgreSQL RLS", "pgvector", "RBAC/ABAC", "JWT", "Red teaming", "Python"],
+    status: "live",
+    dir: "04-secure-rag",
+    repo: "fde-04-row-level-secure-rag",
+    minutes: 270,
+  },
+  ...Array.from({ length: 8 }, (_, i): ProjectMeta => ({
+    number: i + 5,
+    slug: `project-${i + 5}`,
+    title: `Project ${i + 5}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],
