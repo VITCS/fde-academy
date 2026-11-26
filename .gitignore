@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# tutorial projects: never commit their deps or generated secrets
+projects/**/node_modules/
+projects/**/.keys/

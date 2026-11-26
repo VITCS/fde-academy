@@ -1,69 +1,67 @@
-import Image from "next/image";
+import Link from "next/link";
+import { projects } from "@/content/projects";
+import { siteConfig } from "@/site.config";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto max-w-7xl px-4">
+      <section className="py-16 sm:py-24">
+        <p className="mb-3 font-mono text-sm text-[var(--accent)]">Forward Deployed Engineer · project series</p>
+        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+          Learn the 12 projects that get you hired as an FDE.
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--muted)]">{siteConfig.tagline}</p>
+        <ul className="mt-8 grid max-w-3xl gap-3 text-[15px] sm:grid-cols-3">
+          {[
+            ["🧸", "Every idea explained like you're five"],
+            ["📋", "Every file shown in full, with a copy button"],
+            ["📦", "Every project is a repo you can download and run"],
+          ].map(([i, t]) => (
+            <li key={t} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
+              <span aria-hidden className="mr-1">{i}</span> {t}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="projects" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-semibold tracking-tight">Projects</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p) => {
+            const card = (
+              <div
+                className={`flex h-full flex-col rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition ${
+                  p.status === "live" ? "hover:border-[var(--accent)]" : "opacity-60"
+                }`}
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="font-mono text-sm text-[var(--accent)]">#{String(p.number).padStart(2, "0")}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-xs ${p.status === "live" ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "text-[var(--muted)]"}`}>
+                    {p.status === "live" ? `Ready · ~${Math.round((p.minutes ?? 60) / 60)}h` : "Coming soon"}
+                  </span>
+                </div>
+                <h3 className="text-lg font-semibold leading-snug">{p.title}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-6 text-[var(--muted)]">{p.summary}</p>
+                {p.shows ? <p className="mt-3 text-sm"><b>Shows:</b> {p.shows}</p> : null}
+                {p.tags.length ? (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {p.tags.map((t) => (
+                      <span key={t} className="rounded-md border border-[var(--line)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">{t}</span>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            );
+            return p.status === "live" ? (
+              <Link key={p.slug} href={`/projects/${p.slug}`} className="block focus-visible:outline-2 focus-visible:outline-[var(--accent)] rounded-2xl">
+                {card}
+              </Link>
+            ) : (
+              <div key={p.slug}>{card}</div>
+            );
+          })}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

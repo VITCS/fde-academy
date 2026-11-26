@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Tutorial projects are standalone apps with their own tooling.
+    "projects/**",
   ]),
 ]);
 
