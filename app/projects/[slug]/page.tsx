@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { liveProjects, projectBySlug } from "@/content/projects";
@@ -19,12 +20,38 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   return p ? { title: `Project ${p.number}: ${p.title}`, description: p.summary } : {};
 }
 
-export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+// The page itself never awaits URL data. Reading `params` happens inside a
+// <Suspense> boundary, so navigations show the shell instantly (Cache Components rule).
+export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+  return (
+    <Suspense fallback={<TutorialSkeleton />}>
+      <ProjectFromParams params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectFromParams({ params }: { params: PageProps<"/projects/[slug]">["params"] }) {
   const { slug } = await params;
-  const project = projectBySlug(slug);
-  const tutorial = tutorials[slug as keyof typeof tutorials];
-  if (!project || !tutorial) notFound();
-  const { Component, toc } = tutorial;
+  if (!projectBySlug(slug) || !(slug in tutorials)) notFound();
+  return <Tutorial slug={slug as keyof typeof tutorials} />;
+}
+
+function TutorialSkeleton() {
+  return (
+    <div className="mx-auto max-w-3xl animate-pulse px-4 py-10" aria-busy="true" aria-label="Loading tutorial">
+      <div className="h-4 w-28 rounded bg-[var(--line)]" />
+      <div className="mt-6 h-9 w-3/4 rounded bg-[var(--line)]" />
+      <div className="mt-4 h-5 w-full rounded bg-[var(--line)]" />
+      <div className="mt-2 h-5 w-5/6 rounded bg-[var(--line)]" />
+    </div>
+  );
+}
+
+/** The whole tutorial depends only on `slug`, so it's cached per project. */
+async function Tutorial({ slug }: { slug: keyof typeof tutorials }) {
+  "use cache";
+  const project = projectBySlug(slug)!;
+  const { Component, toc } = tutorials[slug];
 
   return (
     <div className="mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-[240px_minmax(0,1fr)]">
