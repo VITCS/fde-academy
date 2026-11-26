@@ -19,7 +19,8 @@ const src = path.join(siteRoot, "projects", dir);
 const dest = path.resolve(siteRoot, "..", "fde-projects", repo);
 const zip = path.join(siteRoot, "public", "downloads", `${dir}.zip`);
 // Generated, huge, or secret: never exported (each project's .gitignore agrees).
-const SKIP = new Set(["node_modules", ".keys", ".env", ".git", ".DS_Store", "dist", ".cache", ".terraform"]);
+const SKIP = new Set(["node_modules", ".keys", ".env", ".git", ".DS_Store", "dist", ".cache", ".terraform",
+  ".venv", "data", "__pycache__", ".pytest_cache"]);
 
 if (!existsSync(src)) throw new Error(`No such project: ${src}`);
 mkdirSync(dest, { recursive: true });

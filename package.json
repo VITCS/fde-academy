@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "export:01": "node scripts/export-project.mjs 01-sso-agent-broker fde-01-sso-agent-broker",
-    "export:02": "node scripts/export-project.mjs 02-airgapped-helm-deployer fde-02-airgapped-helm-deployer"
+    "export:02": "node scripts/export-project.mjs 02-airgapped-helm-deployer fde-02-airgapped-helm-deployer",
+    "export:03": "node scripts/export-project.mjs 03-legacy-ingestor fde-03-legacy-ingestor"
   },
   "dependencies": {
     "next": "16.4.6",

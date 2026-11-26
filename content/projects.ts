@@ -39,10 +39,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-02-airgapped-helm-deployer",
     minutes: 240,
   },
-  ...Array.from({ length: 10 }, (_, i): ProjectMeta => ({
-    number: i + 3,
-    slug: `project-${i + 3}`,
-    title: `Project ${i + 3}`,
+  {
+    number: 3,
+    slug: "unstructured-legacy-ingestor",
+    title: "Unstructured Legacy Ingestor",
+    summary:
+      "OCR + mainframe DB connector turning 10 years of messy, scanned PDFs and COBOL exports into a clean, chunked vector store.",
+    shows: "You can fuel AI with the messy, unstructured reality of enterprise data.",
+    tags: ["OCR", "Tesseract", "COBOL", "EBCDIC", "DB2", "Hybrid search", "Python"],
+    status: "live",
+    dir: "03-legacy-ingestor",
+    repo: "fde-03-legacy-ingestor",
+    minutes: 300,
+  },
+  ...Array.from({ length: 9 }, (_, i): ProjectMeta => ({
+    number: i + 4,
+    slug: `project-${i + 4}`,
+    title: `Project ${i + 4}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],
