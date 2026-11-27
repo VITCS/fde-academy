@@ -1,6 +1,6 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { Box, Bullets, Concept, FileWalk, H3, Md, P, Section } from "@/components/Teach";
-import { repoUrl } from "@/site.config";
+import { cloneUrl, repoUrl, siteConfig } from "@/site.config";
 import type { ProjectMeta } from "@/content/projects";
 import { concepts, deps, phases, projectDir, reviewQA } from "./project-01-data";
 
@@ -353,8 +353,8 @@ Now try a normal request — the grant should be dead:
           {gh ? <a href={gh} className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-medium hover:border-[var(--accent)]" target="_blank" rel="noreferrer">View on GitHub ↗</a> : null}
         </div>
         {gh ? (
-          <CodeBlock code={`git clone ${gh}.git
-cd ${project.repo}
+          <CodeBlock code={`git clone ${cloneUrl}
+cd ${siteConfig.projectsRepo}/${project.repo}
 npm install && npm run setup && npm run dev`} />
         ) : (
           <CodeBlock code={`unzip ${project.dir}.zip

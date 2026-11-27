@@ -1,6 +1,6 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { Box, Bullets, Concept, FileWalk, H3, Md, P, Section } from "@/components/Teach";
-import { repoUrl } from "@/site.config";
+import { cloneUrl, repoUrl, siteConfig } from "@/site.config";
 import type { ProjectMeta } from "@/content/projects";
 import { concepts, lessons, phases, projectDir, reviewQA, techniques, threats } from "./project-04-data";
 
@@ -415,8 +415,8 @@ EXPLAIN SELECT id FROM app.chunks ORDER BY embedding <=> (SELECT embedding FROM 
           {gh ? <a href={gh} className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-medium hover:border-[var(--accent)]" target="_blank" rel="noreferrer">View on GitHub ↗</a> : null}
         </div>
         {gh ? (
-          <CodeBlock code={`git clone ${gh}.git
-cd ${project.repo}
+          <CodeBlock code={`git clone ${cloneUrl}
+cd ${siteConfig.projectsRepo}/${project.repo}
 make setup demo compare redteam`} />
         ) : (
           <CodeBlock code={`unzip ${project.dir}.zip

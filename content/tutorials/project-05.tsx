@@ -1,6 +1,6 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { Box, Bullets, Concept, FileWalk, H3, Md, P, Section } from "@/components/Teach";
-import { repoUrl } from "@/site.config";
+import { cloneUrl, repoUrl, siteConfig } from "@/site.config";
 import type { ProjectMeta } from "@/content/projects";
 import { concepts, lessons, phases, projectDir, reviewQA, techniques, threats } from "./project-05-data";
 
@@ -431,8 +431,8 @@ claude mcp add acme-erp \\
           {gh ? <a href={gh} className="btn" target="_blank" rel="noreferrer">View on GitHub ↗</a> : null}
         </div>
         {gh ? (
-          <CodeBlock code={`git clone ${gh}.git
-cd ${project.repo}
+          <CodeBlock code={`git clone ${cloneUrl}
+cd ${siteConfig.projectsRepo}/${project.repo}
 npm install && npm test && npm run demo`} />
         ) : (
           <CodeBlock code={`unzip ${project.dir}.zip
