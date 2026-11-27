@@ -65,10 +65,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-04-row-level-secure-rag",
     minutes: 270,
   },
-  ...Array.from({ length: 8 }, (_, i): ProjectMeta => ({
-    number: i + 5,
-    slug: `project-${i + 5}`,
-    title: `Project ${i + 5}`,
+  {
+    number: 5,
+    slug: "raw-mcp-to-erp-bridge",
+    title: "Raw MCP-to-ERP Bridge",
+    summary:
+      "A JSON-RPC Model Context Protocol server wrapping a 15-year-old on-prem SAP/Oracle SOAP API so agents can safely read and write records.",
+    shows: "You give AI standardized hands to touch the customer's actual systems of record.",
+    tags: ["MCP 2026-07-28", "JSON-RPC", "SOAP", "SAP BAPI", "Idempotency", "TypeScript"],
+    status: "live",
+    dir: "05-mcp-erp-bridge",
+    repo: "fde-05-mcp-erp-bridge",
+    minutes: 270,
+  },
+  ...Array.from({ length: 7 }, (_, i): ProjectMeta => ({
+    number: i + 6,
+    slug: `project-${i + 6}`,
+    title: `Project ${i + 6}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],

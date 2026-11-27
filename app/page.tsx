@@ -14,6 +14,7 @@ const cardLook: Record<number, { icon: IconName; tone: Tone }> = {
   2: { icon: "helm", tone: "violet" },
   3: { icon: "scan", tone: "orange" },
   4: { icon: "shieldCheck", tone: "green" },
+  5: { icon: "network", tone: "blue" },
 };
 
 const method: { icon: IconName; title: string; text: string; tone: string }[] = [

@@ -178,7 +178,6 @@ export function FlowPlayer({ flow }: { flow: Flow }) {
                   const to = act.reverse ? byId[e.from] : byId[e.to];
                   const g = geometry(from, to, act.reverse ? -(e.bend ?? 0) : e.bend);
                   const id = `${flow.id}-p-${e.id}`;
-                  const label = act.label ?? e.label;
                   return (
                     <g key={`${e.id}-${step}`} className="wire-in">
                       <path id={id} d={pathD(g.a, g.c, g.b)} className={`wire wire-${act.kind}`} markerEnd={`url(#${flow.id}-arrow-${act.kind})`} />
@@ -189,7 +188,6 @@ export function FlowPlayer({ flow }: { flow: Flow }) {
                           <path d={`M${g.mid.x - 4.5},${g.mid.y - 4.5} l9,9 M${g.mid.x + 4.5},${g.mid.y - 4.5} l-9,9`} />
                         </g>
                       ) : null}
-                      {label ? <Tag x={g.mid.x} y={g.mid.y + (act.kind === "blocked" ? 24 : -16)} text={label} tone={act.kind === "blocked" ? "danger" : "paper"} /> : null}
                     </g>
                   );
                 })}
@@ -202,6 +200,19 @@ export function FlowPlayer({ flow }: { flow: Flow }) {
                       {(n.shape ?? "block") === "chip"
                         ? <IsoChip {...n} focused={isFocused} />
                         : <IsoBlock {...n} focused={isFocused} />}
+                    </g>
+                  );
+                })}
+
+                {/* wire labels go on top of the blocks so they're never hidden */}
+                {visibleEdges.filter((e) => activeById.has(e.id)).map((e) => {
+                  const act = activeById.get(e.id) as ActiveEdge;
+                  const label = act.label ?? e.label;
+                  if (!label) return null;
+                  const g = geometry(act.reverse ? byId[e.to] : byId[e.from], act.reverse ? byId[e.from] : byId[e.to], act.reverse ? -(e.bend ?? 0) : e.bend);
+                  return (
+                    <g key={`label-${e.id}-${step}`} className="badge-in">
+                      <Tag x={g.mid.x} y={g.mid.y + (act.kind === "blocked" ? 24 : -16)} text={label} tone={act.kind === "blocked" ? "danger" : "paper"} />
                     </g>
                   );
                 })}
