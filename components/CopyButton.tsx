@@ -22,7 +22,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="rounded-md border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--muted)] transition hover:text-[var(--fg)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+      className={`rounded-md border-[1.5px] border-[var(--edge)] px-2.5 py-0.5 font-mono text-[11px] font-bold transition ${copied ? "bg-[var(--green-t)] text-[var(--node-ink)]" : "bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--accent-btn)]"}`}
       aria-label={copied ? "Copied" : `${label} code`}
     >
       {copied ? "Copied ✓" : label}

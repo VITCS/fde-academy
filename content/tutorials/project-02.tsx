@@ -176,7 +176,7 @@ mkdir -p app/rag-api/src models charts/ai-stack/templates/tests scripts terrafor
         <P>Every code block below is the **real file** from the repo, read straight from disk when this site is built. Copy it into the same path, then read the 🎯 notes. Make the scripts executable with `chmod +x scripts/*.sh`.</P>
         {phases.map((phase, pi) => (
           <div key={phase.id} id={phase.id} className="scroll-mt-24">
-            <h3 className="mt-10 mb-2 text-xl font-semibold">{phase.title}</h3>
+            <h3 className="mt-10 mb-2 font-mono text-[19px] font-bold">{phase.title}</h3>
             <P>{phase.intro}</P>
             <div className="divide-y divide-[var(--line)]">
               {phase.files.map((f, fi) => <FileWalk key={f.path} dir={projectDir} f={f} index={phaseStart[pi] + fi + 1} />)}
@@ -244,7 +244,7 @@ Success! 2 passed, 0 failed.`} />
         <P>{`Tutorials usually hide this part. Here are the ${lessons.length} real problems we hit while building and running this project, in the order we found them. Each one is a story you can tell in an interview.`}</P>
         <div className="space-y-4">
           {lessons.map(([title, what, fix], i) => (
-            <div key={title} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
+            <div key={title} className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4">
               <h4 className="font-semibold"><span className="mr-2 font-mono text-sm text-[var(--accent)]">#{i + 1}</span><Md>{title}</Md></h4>
               <p className="mt-2 text-[15px] leading-6"><b>What happened:</b> <Md>{what}</Md></p>
               <p className="mt-1 text-[15px] leading-6"><b>Fix:</b> <Md>{fix}</Md></p>

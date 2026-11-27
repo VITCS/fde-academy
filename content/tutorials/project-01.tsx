@@ -149,7 +149,7 @@ export default async function Project01({ project }: { project: ProjectMeta }) {
         <P>Three services and one agent. Follow the numbers. This is the exact sequence the code runs.</P>
         <ol className="my-4 space-y-2">
           {flow.map(([from, to, what], i) => (
-            <li key={i} className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[15px]">
+            <li key={i} className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-3 py-2 text-[15px]">
               <span className="w-5 font-mono text-xs text-[var(--muted)]">{i + 1}</span>
               <Actor name={from} /> <span aria-hidden className="text-[var(--muted)]">→</span> <Actor name={to} />
               <span className="min-w-0 flex-1 basis-64"><Md>{what}</Md></span>
@@ -227,7 +227,7 @@ npm install -D typescript tsx @types/express @types/cookie-parser @types/node`} 
         <P>Every code block below is the **real file** from the repo, read straight from disk when this site is built. Click **Copy**, paste it into the same path in your project, and read the 🎯 notes to see why each line is there.</P>
         {phases.map((phase, pi) => (
           <div key={phase.id} id={phase.id} className="scroll-mt-24">
-            <h3 className="mt-10 mb-2 text-xl font-semibold">{phase.title}</h3>
+            <h3 className="mt-10 mb-2 font-mono text-[19px] font-bold">{phase.title}</h3>
             <P>{phase.intro}</P>
             <div className="divide-y divide-[var(--line)]">
               {phase.files.map((f, fi) => (

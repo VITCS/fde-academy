@@ -1,0 +1,35 @@
+// The course index (projects + their sections), used by the drawer and the search palette.
+import { flowsBySlug } from "./flows";
+import { projects } from "./projects";
+import { toc as toc01 } from "./tutorials/project-01";
+import { toc as toc02 } from "./tutorials/project-02";
+import { toc as toc03 } from "./tutorials/project-03";
+import { toc as toc04 } from "./tutorials/project-04";
+
+const tocs: Record<string, { id: string; label: string }[]> = {
+  "enterprise-sso-agent-delegation-broker": toc01,
+  "one-click-air-gapped-helm-deployer": toc02,
+  "unstructured-legacy-ingestor": toc03,
+  "row-level-secure-rag-engine": toc04,
+};
+
+export interface CourseEntry {
+  number: number;
+  slug: string;
+  title: string;
+  summary: string;
+  live: boolean;
+  sections: { id: string; label: string }[];
+  /** Titles of the interactive walkthrough's steps (searchable). */
+  steps: string[];
+}
+
+export const course: CourseEntry[] = projects.map((p) => ({
+  number: p.number,
+  slug: p.slug,
+  title: p.title,
+  summary: p.summary,
+  live: p.status === "live",
+  sections: (tocs[p.slug] ?? []).map(({ id, label }) => ({ id, label })),
+  steps: (flowsBySlug[p.slug]?.steps ?? []).map((s) => `${s.title}. ${s.body.join(" ")}`),
+}));

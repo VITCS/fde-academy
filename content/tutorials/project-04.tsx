@@ -207,7 +207,7 @@ uv add --dev pytest`} />
         <P>Every code block below is the **real file** from the repo, read straight from disk when this site is built. The 16 sample documents not shown are plain Markdown with the same front matter.</P>
         {phases.map((phase, pi) => (
           <div key={phase.id} id={phase.id} className="scroll-mt-24">
-            <h3 className="mt-10 mb-2 text-xl font-semibold">{phase.title}</h3>
+            <h3 className="mt-10 mb-2 font-mono text-[19px] font-bold">{phase.title}</h3>
             <P>{phase.intro}</P>
             <div className="divide-y divide-[var(--line)]">
               {phase.files.map((f, fi) => <FileWalk key={f.path} dir={projectDir} f={f} index={phaseStart[pi] + fi + 1} />)}
@@ -338,7 +338,7 @@ user:drew     deactivated: no session (correct)
         <P>{`These ${lessons.length} problems were found by actually running this project. Several are classic pitfalls of RLS + vector search that are easy to miss in a demo and painful in production.`}</P>
         <div className="space-y-4">
           {lessons.map(([title, what, fix], i) => (
-            <div key={title} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
+            <div key={title} className="rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4">
               <h4 className="font-semibold"><span className="mr-2 font-mono text-sm text-[var(--accent)]">#{i + 1}</span><Md>{title}</Md></h4>
               <p className="mt-2 text-[15px] leading-6"><b>What happened:</b> <Md>{what}</Md></p>
               <p className="mt-1 text-[15px] leading-6"><b>Fix:</b> <Md>{fix}</Md></p>
