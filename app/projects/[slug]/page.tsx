@@ -9,6 +9,7 @@ import Project03, { toc as toc03 } from "@/content/tutorials/project-03";
 import Project04, { toc as toc04 } from "@/content/tutorials/project-04";
 import Project05, { toc as toc05 } from "@/content/tutorials/project-05";
 import Project06, { toc as toc06 } from "@/content/tutorials/project-06";
+import Project07, { toc as toc07 } from "@/content/tutorials/project-07";
 import { FlowPlayer } from "@/components/flow/FlowPlayer";
 import { flowsBySlug } from "@/content/flows";
 
@@ -20,6 +21,7 @@ const tutorials = {
   "row-level-secure-rag-engine": { Component: Project04, toc: toc04 },
   "raw-mcp-to-erp-bridge": { Component: Project05, toc: toc05 },
   "deterministic-pii-unmasking-proxy": { Component: Project06, toc: toc06 },
+  "async-temporal-approval-gate": { Component: Project07, toc: toc07 },
 } as const;
 
 

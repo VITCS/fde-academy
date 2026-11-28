@@ -91,10 +91,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-06-pii-unmasking-proxy",
     minutes: 240,
   },
-  ...Array.from({ length: 6 }, (_, i): ProjectMeta => ({
-    number: i + 7,
-    slug: `project-${i + 7}`,
-    title: `Project ${i + 7}`,
+  {
+    number: 7,
+    slug: "async-temporal-approval-gate",
+    title: "Async Temporal Approval Gate",
+    summary:
+      "A durable workflow that pauses a high-stakes agent action (a USD 50,000 purchase order) until a human clicks Approve in Slack, surviving server crashes.",
+    shows: "You build legally accountable, crash-resilient autonomous systems.",
+    tags: ["Temporal", "Durable execution", "Slack", "Human in the loop", "Idempotency", "Python"],
+    status: "live",
+    dir: "07-approval-gate",
+    repo: "fde-07-approval-gate",
+    minutes: 240,
+  },
+  ...Array.from({ length: 5 }, (_, i): ProjectMeta => ({
+    number: i + 8,
+    slug: `project-${i + 8}`,
+    title: `Project ${i + 8}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],
