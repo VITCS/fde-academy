@@ -13,6 +13,16 @@ services:
         NEXT_PUBLIC_GITHUB_OWNER: ${NEXT_PUBLIC_GITHUB_OWNER:-VITCS}
     image: fde-academy:latest
     restart: unless-stopped
+    environment:
+      # Sign-in (Google / GitHub) and saved progress. See .env.example and README "Sign-in".
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}     # the public URL people use
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env (openssl rand -base64 32)}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+    volumes:
+      - academy_data:/app/data          # the SQLite database: back this up
     ports:
       - "${PORT:-3000}:3000"
     # Hardening: read-only root filesystem, no Linux capabilities, no privilege escalation.
@@ -51,5 +61,6 @@ services:
       - caddy_config:/config
 
 volumes:
+  academy_data:
   caddy_data:
   caddy_config:

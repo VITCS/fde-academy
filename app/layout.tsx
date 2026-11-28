@@ -5,6 +5,8 @@ import { course } from "@/content/course";
 import { CourseDrawer, SearchPalette } from "@/components/site/Nav";
 import { Logo } from "@/components/site/Logo";
 import { ThemeToggle, themeScript } from "@/components/site/ThemeToggle";
+import { AccountButton } from "@/components/site/Account";
+import { ProgressSync } from "@/components/site/ProgressSync";
 import { siteConfig } from "@/site.config";
 import "./globals.css";
 
@@ -38,9 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" /></svg>
                 </a>
               ) : null}
+              <AccountButton />
             </div>
           </div>
         </header>
+        <ProgressSync />
         <div id="main">{children}</div>
         <footer className="mt-24 border-t border-[var(--line)] py-10">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 text-sm text-[var(--muted)]">

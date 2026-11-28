@@ -43,7 +43,7 @@ To point the links at a fork, set `NEXT_PUBLIC_GITHUB_OWNER=<owner>` at build ti
 ## Deploy
 
 - **Docker (your own server):** see [Deploy with Docker](#deploy-with-docker) below.
-- **Vercel:** import the repo; no extra settings needed.
+- **Vercel:** works for reading, but sign-in needs a persistent database and SQLite files don't persist on serverless. Use Docker, or point Better Auth at Postgres (`lib/auth.ts`, `lib/db.ts`).
 
 ## Add the next project
 
@@ -58,7 +58,7 @@ On any server with Docker and the Compose plugin:
 
 ```bash
 git clone https://github.com/VITCS/fde-academy.git && cd fde-academy
-cp .env.example .env            # optional: PORT, NEXT_PUBLIC_GITHUB_OWNER, DOMAIN
+cp .env.example .env            # set BETTER_AUTH_SECRET (required); optional: PORT, DOMAIN, sign-in keys
 docker compose up -d --build    # → http://<server>:3000
 ```
 
@@ -72,5 +72,30 @@ Caddy obtains and renews the certificate automatically. In this mode you can dro
 `ports` mapping of `web` so the site is reachable only through Caddy.
 
 Update after pulling new commits: `git pull && docker compose up -d --build`.
+Accounts and progress live in the `academy_data` volume; back it up with
+`docker compose cp web:/app/data ./backup-$(date +%F)`.
+
+## Sign-in and saved progress
+
+Readers can mark each tutorial section complete, and the walkthrough remembers the furthest
+step. Signed out, that's stored in the browser. Signed in with Google or GitHub, it's saved
+to their account (merged on sign-in, then synced on every change) and follows them across
+devices. Accounts can be deleted from the account menu.
+
+1. Set `BETTER_AUTH_URL` to the public URL (e.g. `https://academy.example.com`) and
+   `BETTER_AUTH_SECRET` to the output of `openssl rand -base64 32`.
+2. **Google:** Google Cloud Console → APIs & Services → Credentials → Create OAuth client ID →
+   Web application. Authorized redirect URI: `https://academy.example.com/api/auth/callback/google`.
+   Put the client ID and secret in `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`.
+3. **GitHub:** github.com/settings/developers → New OAuth App. Callback URL:
+   `https://academy.example.com/api/auth/callback/github`. Put the values in
+   `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`.
+4. `docker compose up -d --build`. Only providers with keys show a button.
+
+Under the hood: [Better Auth](https://www.better-auth.com) (OAuth with state + PKCE, signed
+session cookies), Node's built-in SQLite (`/app/data/fde-academy.db`, tables created on start),
+and `/api/progress`, which accepts only known projects, sections and step numbers, keeps the
+highest walkthrough step, and refuses cross-origin writes. For local development,
+`AUTH_DEV_LOGIN=1` in `.env.local` adds a test-user button (never in production builds).
 The image runs Next.js's standalone server as a non-root user on a read-only filesystem.
 

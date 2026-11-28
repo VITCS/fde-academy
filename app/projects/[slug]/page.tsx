@@ -13,6 +13,7 @@ import Project07, { toc as toc07 } from "@/content/tutorials/project-07";
 import Project08, { toc as toc08 } from "@/content/tutorials/project-08";
 import { FlowPlayer } from "@/components/flow/FlowPlayer";
 import { flowsBySlug } from "@/content/flows";
+import { ProgressScope, ProjectProgress, TocLink } from "@/components/site/Progress";
 
 // Register each finished tutorial here as new projects are added.
 const tutorials = {
@@ -75,6 +76,7 @@ async function Tutorial({ slug }: { slug: keyof typeof tutorials }) {
   const hours = project.minutes ? Math.round(project.minutes / 60) : null;
 
   return (
+    <ProgressScope slug={slug}>
     <div className="mx-auto max-w-[1440px] px-4">
       {/* ── lesson header ── */}
       <div className="pt-6 pb-4">
@@ -91,7 +93,10 @@ async function Tutorial({ slug }: { slug: keyof typeof tutorials }) {
             {flow ? <span className="chip chip-violet">☰ {flow.steps.length} steps</span> : null}
           </div>
         </div>
-        <p className="mt-2 max-w-3xl text-[15.5px] leading-7 text-[var(--muted)]">{flow ? flow.subtitle : project.summary}</p>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <p className="max-w-3xl text-[15.5px] leading-7 text-[var(--muted)]">{flow ? flow.subtitle : project.summary}</p>
+          <ProjectProgress slug={slug} sections={toc.map((t) => t.id)} steps={flow?.steps.length ?? 0} />
+        </div>
       </div>
 
       {flow ? <FlowPlayer flow={flow} /> : null}
@@ -104,7 +109,7 @@ async function Tutorial({ slug }: { slug: keyof typeof tutorials }) {
             <ul className="space-y-1.5">
               {toc.map((t) => (
                 <li key={t.id}>
-                  <a href={`#${t.id}`} className="text-[var(--muted)] hover:text-[var(--ink)]">{t.label}</a>
+                  <TocLink id={t.id} label={t.label} />
                   {"children" in t && t.children ? (
                     <ul className="mt-1.5 space-y-1 border-l border-[var(--line)] pl-3">
                       {t.children.map((c) => (
@@ -136,7 +141,7 @@ async function Tutorial({ slug }: { slug: keyof typeof tutorials }) {
             <details className="mt-5 rounded-xl border border-[var(--line)] px-4 py-2 lg:hidden">
               <summary className="cursor-pointer py-1 font-mono text-sm font-bold">On this page</summary>
               <ul className="space-y-1 py-2 text-sm">
-                {toc.map((t) => <li key={t.id}><a className="link" href={`#${t.id}`}>{t.label}</a></li>)}
+                {toc.map((t) => <li key={t.id}><TocLink id={t.id} label={t.label} /></li>)}
               </ul>
             </details>
             <div className="mt-4 max-w-[860px]">
@@ -146,5 +151,6 @@ async function Tutorial({ slug }: { slug: keyof typeof tutorials }) {
         </main>
       </div>
     </div>
+    </ProgressScope>
   );
 }

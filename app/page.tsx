@@ -6,6 +6,7 @@ import { FlowProgress } from "@/components/site/FlowProgress";
 import { HeroScene } from "@/components/site/HeroScene";
 import { WallBoard } from "@/components/site/WallBoard";
 import { fde, projectLook, soonLook, walls } from "@/content/fde";
+import { course } from "@/content/course";
 import { flowsBySlug } from "@/content/flows";
 import { liveProjects, projects } from "@/content/projects";
 import { siteConfig } from "@/site.config";
@@ -133,7 +134,7 @@ export default function Home() {
                         {flow ? <span className="chip chip-violet">☰ {flow.steps.length} steps</span> : null}
                       </div>
                       <div className="flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="tag-soft">{t}</span>)}</div>
-                      {flow ? <FlowProgress slug={p.slug} total={flow.steps.length} /> : null}
+                      {flow ? <FlowProgress slug={p.slug} total={flow.steps.length} sections={course.find((c) => c.slug === p.slug)?.sections.map((s) => s.id) ?? []} /> : null}
                     </div>
                   ) : <span className="mt-4 font-mono text-[12px] text-[var(--muted)]">Coming soon</span>}
                 </div>

@@ -44,3 +44,6 @@ next-env.d.ts
 # tutorial projects: never commit their deps or generated secrets
 projects/**/node_modules/
 projects/**/.keys/
+
+# local SQLite database (accounts + progress)
+/data/

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CodeBlock } from "./CodeBlock";
 import { langFor, lineCount, readProjectFile } from "@/lib/source";
 import { Md } from "./Md";
+import { SectionDone } from "./site/Progress";
 
 export { Md };
 
@@ -47,6 +48,7 @@ export function Section({ id, n, title, children }: { id: string; n?: string; ti
         {title}
       </h2>
       {children}
+      <SectionDone id={id} title={title} />
     </section>
   );
 }
