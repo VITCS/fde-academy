@@ -10,6 +10,7 @@ import Project04, { toc as toc04 } from "@/content/tutorials/project-04";
 import Project05, { toc as toc05 } from "@/content/tutorials/project-05";
 import Project06, { toc as toc06 } from "@/content/tutorials/project-06";
 import Project07, { toc as toc07 } from "@/content/tutorials/project-07";
+import Project08, { toc as toc08 } from "@/content/tutorials/project-08";
 import { FlowPlayer } from "@/components/flow/FlowPlayer";
 import { flowsBySlug } from "@/content/flows";
 
@@ -22,6 +23,7 @@ const tutorials = {
   "raw-mcp-to-erp-bridge": { Component: Project05, toc: toc05 },
   "deterministic-pii-unmasking-proxy": { Component: Project06, toc: toc06 },
   "async-temporal-approval-gate": { Component: Project07, toc: toc07 },
+  "local-quantized-triage-node": { Component: Project08, toc: toc08 },
 } as const;
 
 

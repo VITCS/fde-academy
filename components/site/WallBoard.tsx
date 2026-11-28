@@ -43,9 +43,9 @@ export function WallBoard({ slugs }: { slugs: Record<number, string> }) {
           );
         })}
         <li className="wall-card wall-soon">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">Walls 08–12</div>
+          <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">Walls {String(walls.length + 1).padStart(2, "0")}–12</div>
           <div className="font-mono text-[16px] font-bold">Coming next</div>
-          <p className="mt-1 text-[13.5px] leading-5 text-[var(--muted)]">Five more projects, each a wall real customers hit after the first launch.</p>
+          <p className="mt-1 text-[13.5px] leading-5 text-[var(--muted)]">{12 - walls.length} more projects, each a wall real customers hit after the first launch.</p>
         </li>
       </ol>
     </div>

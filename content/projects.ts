@@ -104,10 +104,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-07-approval-gate",
     minutes: 240,
   },
-  ...Array.from({ length: 5 }, (_, i): ProjectMeta => ({
-    number: i + 8,
-    slug: `project-${i + 8}`,
-    title: `Project ${i + 8}`,
+  {
+    number: 8,
+    slug: "local-quantized-triage-node",
+    title: "Local Quantized Triage Node",
+    summary:
+      "A 4-bit quantized 8B model on a single customer-owned GPU that screens PII and triages every ticket offline, before anything is routed to the cloud.",
+    shows: "You know how to bring the model to the data when the data is too hot to move.",
+    tags: ["AWQ", "vLLM", "Ollama", "Structured output", "PII", "Python"],
+    status: "live",
+    dir: "08-triage-node",
+    repo: "fde-08-local-triage-node",
+    minutes: 240,
+  },
+  ...Array.from({ length: 4 }, (_, i): ProjectMeta => ({
+    number: i + 9,
+    slug: `project-${i + 9}`,
+    title: `Project ${i + 9}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],
