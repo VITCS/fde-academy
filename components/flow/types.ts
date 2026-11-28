@@ -12,6 +12,9 @@ export type IconName =
   | "terminal" | "wall" | "mail" | "scissors" | "archive" | "table" | "hash" | "network"
   | "receipt" | "gauge" | "check" | "helm" | "bug" | "box";
 
+/** The silhouette of a component. Inferred from the icon when not given. */
+export type NodeKind = "service" | "data" | "compute" | "model" | "gate" | "records" | "app";
+
 export interface FlowNode {
   id: string;
   label: string;
@@ -22,6 +25,7 @@ export interface FlowNode {
   y: number;
   /** "block" = isometric hex prism (a system component), "chip" = flat card (a person, an outside thing). */
   shape?: "block" | "chip";
+  kind?: NodeKind;
 }
 
 export interface FlowEdge {

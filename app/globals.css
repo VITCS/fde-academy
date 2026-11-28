@@ -18,7 +18,9 @@
   --muted: #6f685f;
   --edge: #24211d;          /* outlines of diagram objects */
   --drop: #24211d;          /* the offset "pop" shadow */
-  --grid: rgba(70, 60, 45, 0.075);
+  --grid: rgba(70, 60, 45, 0.08);
+  --grid-major: rgba(70, 60, 45, 0.15);
+  --grid-dot: rgba(70, 60, 45, 0.28);
 
   --accent: #5d8a3c;        /* green: progress, primary action */
   --accent-soft: #e3eed3;
@@ -71,7 +73,9 @@
   --muted: #a39b8f;
   --edge: #0d0c0b;
   --drop: #050505;
-  --grid: rgba(240, 225, 200, 0.05);
+  --grid: rgba(240, 225, 200, 0.045);
+  --grid-major: rgba(240, 225, 200, 0.09);
+  --grid-dot: rgba(240, 225, 200, 0.16);
 
   --accent: #9fcf7c;
   --accent-soft: #2b3622;
@@ -198,13 +202,24 @@ kbd {
 }
 
 /* ───────────────────────── flow player ───────────────────────── */
-.stage {
+/* Blueprint grid (the playground floor): fine 24 px cells, a heavier line every 5 cells, dots on the crossings. */
+.stage, .blueprint {
   background-color: var(--sheet);
   background-image:
-    linear-gradient(30deg, var(--grid) 1px, transparent 1px),
-    linear-gradient(150deg, var(--grid) 1px, transparent 1px);
-  background-size: 34px 20px;
+    radial-gradient(circle at 0 0, var(--grid-dot) 1.3px, transparent 1.6px),
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
 }
+/* Components that come later in the lesson: a dashed footprint on the floor. */
+.node-ghost { opacity: .8; pointer-events: none; }
+.node-ghost text, .node-ghost svg, .node-ghost .iso-drop, .node-ghost .cloud-drop, .node-ghost .iso-led { display: none; }
+.node-ghost * { fill: transparent !important; stroke: var(--line-strong) !important; stroke-width: 1.4 !important; stroke-dasharray: 5 5; }
+.node-ghost .cloud-side, .node-ghost .cloud-fill { display: none; }
+.node-ghost .cloud-edge { stroke-width: 1.4 !important; }
 
 .metric {
   min-width: 0; flex: 1 1 108px; max-width: 190px;
@@ -215,7 +230,7 @@ kbd {
 .metric-changed { border: 1.5px solid var(--accent); background: var(--accent-soft); }
 
 .iso-node { transition: opacity .35s ease, transform .35s ease; }
-.iso-node polygon, .iso-node rect { stroke: var(--edge); stroke-width: 2; stroke-linejoin: round; }
+.iso-node polygon, .iso-node rect, .iso-node circle { stroke: var(--edge); stroke-width: 2; stroke-linejoin: round; }
 .iso-drop { fill: var(--drop); stroke: none !important; opacity: .9; }
 .iso-ink { color: var(--node-ink); }
 .iso-label { font-family: var(--mono); font-weight: 700; fill: var(--node-ink); }
@@ -227,14 +242,25 @@ kbd {
 .iso-node[data-focused] polygon.iso-top, .iso-node[data-focused] .iso-chip-body { stroke-width: 3; }
 .iso-node[data-focused] { transform: translateY(-4px); }
 
-.iso-node[data-tone="yellow"] .iso-top { fill: var(--yellow-t); } .iso-node[data-tone="yellow"] .iso-side-l { fill: var(--yellow-l); } .iso-node[data-tone="yellow"] .iso-side-f { fill: var(--yellow-l); } .iso-node[data-tone="yellow"] .iso-side-r { fill: var(--yellow-r); }
-.iso-node[data-tone="blue"] .iso-top { fill: var(--blue-t); } .iso-node[data-tone="blue"] .iso-side-l { fill: var(--blue-l); } .iso-node[data-tone="blue"] .iso-side-f { fill: var(--blue-l); } .iso-node[data-tone="blue"] .iso-side-r { fill: var(--blue-r); }
-.iso-node[data-tone="green"] .iso-top { fill: var(--green-t); } .iso-node[data-tone="green"] .iso-side-l { fill: var(--green-l); } .iso-node[data-tone="green"] .iso-side-f { fill: var(--green-l); } .iso-node[data-tone="green"] .iso-side-r { fill: var(--green-r); }
-.iso-node[data-tone="violet"] .iso-top { fill: var(--violet-t); } .iso-node[data-tone="violet"] .iso-side-l { fill: var(--violet-l); } .iso-node[data-tone="violet"] .iso-side-f { fill: var(--violet-l); } .iso-node[data-tone="violet"] .iso-side-r { fill: var(--violet-r); }
-.iso-node[data-tone="rose"] .iso-top { fill: var(--rose-t); } .iso-node[data-tone="rose"] .iso-side-l { fill: var(--rose-l); } .iso-node[data-tone="rose"] .iso-side-f { fill: var(--rose-l); } .iso-node[data-tone="rose"] .iso-side-r { fill: var(--rose-r); }
-.iso-node[data-tone="orange"] .iso-top { fill: var(--orange-t); } .iso-node[data-tone="orange"] .iso-side-l { fill: var(--orange-l); } .iso-node[data-tone="orange"] .iso-side-f { fill: var(--orange-l); } .iso-node[data-tone="orange"] .iso-side-r { fill: var(--orange-r); }
-.iso-node[data-tone="mint"] .iso-top { fill: var(--mint-t); } .iso-node[data-tone="mint"] .iso-side-l { fill: var(--mint-l); } .iso-node[data-tone="mint"] .iso-side-f { fill: var(--mint-l); } .iso-node[data-tone="mint"] .iso-side-r { fill: var(--mint-r); }
-.iso-node[data-tone="slate"] .iso-top { fill: var(--slate-t); } .iso-node[data-tone="slate"] .iso-side-l { fill: var(--slate-l); } .iso-node[data-tone="slate"] .iso-side-f { fill: var(--slate-l); } .iso-node[data-tone="slate"] .iso-side-r { fill: var(--slate-r); }
+.iso-node[data-tone="yellow"] { --t: var(--yellow-t); --l: var(--yellow-l); --r: var(--yellow-r); }
+.iso-node[data-tone="blue"] { --t: var(--blue-t); --l: var(--blue-l); --r: var(--blue-r); }
+.iso-node[data-tone="green"] { --t: var(--green-t); --l: var(--green-l); --r: var(--green-r); }
+.iso-node[data-tone="violet"] { --t: var(--violet-t); --l: var(--violet-l); --r: var(--violet-r); }
+.iso-node[data-tone="rose"] { --t: var(--rose-t); --l: var(--rose-l); --r: var(--rose-r); }
+.iso-node[data-tone="orange"] { --t: var(--orange-t); --l: var(--orange-l); --r: var(--orange-r); }
+.iso-node[data-tone="mint"] { --t: var(--mint-t); --l: var(--mint-l); --r: var(--mint-r); }
+.iso-node[data-tone="slate"] { --t: var(--slate-t); --l: var(--slate-l); --r: var(--slate-r); }
+.iso-top { fill: var(--t); } .iso-side-l, .iso-side-f { fill: var(--l); } .iso-side-r { fill: var(--r); }
+.iso-node path, .iso-node ellipse { stroke: var(--edge); stroke-width: 2; stroke-linejoin: round; }
+.iso-ring { fill: none !important; stroke-width: 1.5 !important; opacity: .5; }
+.iso-outline { fill: none !important; }
+.iso-inset { fill: none !important; stroke-width: 1.2 !important; opacity: .35; }
+.iso-node .iso-led { fill: var(--packet-response); stroke: var(--edge); stroke-width: 1; }
+.iso-node .cloud-edge { fill: var(--edge); stroke: var(--edge); stroke-width: 4.5; }
+.cloud-drop .iso-node .cloud-edge { fill: var(--drop); stroke: var(--drop); }
+.cloud-fill * { stroke: none !important; }
+.cloud-top.cloud-fill * { fill: var(--t); }
+.cloud-side.cloud-fill * { fill: var(--r); }
 /* chips get a coloured icon dot via their tone */
 .iso-chip[data-tone="rose"] .iso-chip-body { fill: var(--rose-t); } .iso-chip[data-tone="rose"] .iso-label, .iso-chip[data-tone="rose"] .iso-ink { fill: var(--node-ink); color: var(--node-ink); }
 .iso-chip[data-tone="yellow"] .iso-chip-body { fill: var(--yellow-t); } .iso-chip[data-tone="yellow"] .iso-label, .iso-chip[data-tone="yellow"] .iso-ink { fill: var(--node-ink); color: var(--node-ink); }
@@ -343,12 +369,6 @@ table.data tr:hover td { background: var(--sheet); }
 @keyframes theme-icon-in { from { opacity: 0; transform: rotate(-120deg) scale(.4); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .theme-icon { animation: none; } }
 
-/* course map on the home page (wires + blocks) */
-.map-node { cursor: pointer; }
-.map-node:hover .iso-node, .map-node:focus-visible .iso-node { transform: translateY(-6px); }
-.map-node[data-soon] { cursor: default; }
-.map-node[data-soon] .iso-node { opacity: .55; }
-.map-node[data-soon]:hover .iso-node { transform: none; }
 
 @media (max-width: 639px) { .metric { max-width: none; padding: 4px 7px; } }
 
@@ -359,7 +379,81 @@ table.data tr:hover td { background: var(--sheet); }
 
 .drawer-in { animation: drawer-in .22s ease-out both; }
 @keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
-.map-wire { stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 5 7; }
-.map-wire-live { stroke: var(--edge); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; animation: march 1.2s linear infinite; }
 @keyframes march { to { stroke-dashoffset: -18; } }
-@media (prefers-reduced-motion: reduce) { .map-wire-live { animation: none; } }
+
+/* ───────────────────────── home ───────────────────────── */
+.chip-orange { background: var(--orange-t); color: var(--node-ink); }
+.chip-mint { background: var(--mint-t); color: var(--node-ink); }
+.chip-slate { background: var(--slate-t); color: var(--node-ink); }
+
+/* tone variables for anything carrying data-tone (cards, pills, steps) */
+[data-tone="yellow"] { --t: var(--yellow-t); --l: var(--yellow-l); --r: var(--yellow-r); }
+[data-tone="blue"]   { --t: var(--blue-t);   --l: var(--blue-l);   --r: var(--blue-r); }
+[data-tone="green"]  { --t: var(--green-t);  --l: var(--green-l);  --r: var(--green-r); }
+[data-tone="violet"] { --t: var(--violet-t); --l: var(--violet-l); --r: var(--violet-r); }
+[data-tone="rose"]   { --t: var(--rose-t);   --l: var(--rose-l);   --r: var(--rose-r); }
+[data-tone="orange"] { --t: var(--orange-t); --l: var(--orange-l); --r: var(--orange-r); }
+[data-tone="mint"]   { --t: var(--mint-t);   --l: var(--mint-l);   --r: var(--mint-r); }
+[data-tone="slate"]  { --t: var(--slate-t);  --l: var(--slate-l);  --r: var(--slate-r); }
+
+/* hero scene */
+.scene-wall { fill: none; stroke: var(--line-strong); stroke-width: 1.6; stroke-dasharray: 7 6; transition: stroke .4s, fill .4s; }
+.scene-wall[data-on] { stroke: var(--violet-r); stroke-width: 2.6; fill: color-mix(in srgb, var(--violet-t) 14%, transparent); animation: march 1.4s linear infinite; }
+.scene-wall-label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; fill: var(--muted); }
+.scene-wall-label[data-on] { fill: var(--violet-r); }
+.scene-wire { fill: none; stroke: var(--line-strong); stroke-width: 1.6; stroke-dasharray: 4 6; }
+.scene-wire-on { fill: none; stroke: var(--packet-request); stroke-width: 2.6; }
+.scene-node { transition: opacity .4s ease; opacity: .38; }
+.scene-node[data-on] { opacity: 1; }
+.scene-card-row { border-top: 1px solid var(--line); padding: 12px 14px; min-height: 128px; }
+.scene-card { display: block; animation: card-in .35s ease; }
+@keyframes card-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.scene-pill {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  border: 1.5px solid var(--line-strong); background: var(--sheet); color: var(--muted); transition: all .2s;
+}
+.scene-pill:not(:disabled):hover, .scene-pill[data-on] { background: var(--t); color: var(--node-ink); border-color: var(--edge); box-shadow: 1px 2px 0 var(--drop); }
+.scene-pill:disabled { opacity: .45; cursor: default; border-style: dashed; }
+
+/* demo ↔ production switch */
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1.5px solid var(--edge); background: var(--sheet); box-shadow: 1px 2px 0 var(--drop); }
+.seg button { font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 999px; color: var(--muted); transition: all .2s; }
+.seg button[data-on] { background: var(--accent-btn); color: var(--ink); }
+
+.wall-card {
+  position: relative; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--card); transition: transform .2s, box-shadow .2s, border-color .2s;
+  border-top: 5px solid var(--t);
+}
+.wall-card:not(.wall-soon):hover { transform: translate(-1px, -2px); border-color: var(--edge); border-top-color: var(--t); box-shadow: 3px 4px 0 var(--drop); }
+.wall-card[data-prod] { background: linear-gradient(180deg, color-mix(in srgb, var(--t) 16%, var(--card)), var(--card) 60%); }
+.wall-soon { border-style: dashed; border-top: 1.5px dashed var(--line-strong); background: transparent; }
+.wall-flip { animation: card-in .3s ease; }
+
+/* "the role" traits, stepped like stairs */
+.trait { display: flex; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); }
+.trait-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid var(--edge); background: var(--violet-t); color: var(--node-ink); box-shadow: 1px 2px 0 var(--drop); }
+.trait:nth-child(2) .trait-icon { background: var(--rose-t); }
+.trait:nth-child(3) .trait-icon { background: var(--green-t); }
+
+/* method: a connected timeline instead of five equal boxes */
+.method { display: grid; gap: 18px; position: relative; }
+@media (min-width: 1024px) {
+  .method { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
+  .method::before { content: ""; position: absolute; left: 22px; right: 22px; top: 21px; border-top: 2px dashed var(--line-strong); }
+}
+.method-step { position: relative; padding-left: 58px; }
+@media (min-width: 1024px) { .method-step { padding-left: 0; padding-top: 58px; } }
+.method-dot {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 12px; border: 2px solid var(--edge); background: var(--t); color: var(--node-ink);
+  box-shadow: 2px 3px 0 var(--drop); transform: rotate(-4deg); transition: transform .2s;
+}
+.method-step:nth-child(even) .method-dot { transform: rotate(4deg); border-radius: 50%; }
+.method-step:hover .method-dot { transform: rotate(0) translateY(-3px); }
+
+/* project cards: a blueprint header with the project's own shape */
+.project-card { overflow: hidden; transition: transform .2s, box-shadow .2s, border-color .2s; }
+a:hover > .project-card { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--drop); border-color: var(--edge); }
+.project-card-art { display: flex; gap: 10px; align-items: center; padding: 8px 14px 4px; border-bottom: 1.5px solid var(--line); box-shadow: inset 0 4px 0 var(--t); }
+@media (prefers-reduced-motion: reduce) { .scene-wall[data-on] { animation: none; } }

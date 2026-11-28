@@ -4,36 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Md } from "../Md";
 import { flowKey, useFlowProgress, writeStored } from "@/lib/storage";
 import { Icon } from "./icons";
-import { IsoBlock, IsoChip, nodeRadii, Tag } from "./iso";
-import type { ActiveEdge, Flow, FlowNode, PacketKind, StepTag } from "./types";
+import { geometry, IsoNode, nodeRadii, pathD, Tag } from "./iso";
+import type { ActiveEdge, Flow, PacketKind, StepTag } from "./types";
 
 const TAGS: Record<StepTag, string> = {
   problem: "Problem", idea: "Key idea", technique: "Technique", attack: "Attack", defence: "Defence", result: "Result",
 };
 
 const PACKET_DUR = 1.8;
-
-type Pt = { x: number; y: number };
-
-function geometry(from: FlowNode, to: FlowNode, bend = 0) {
-  const shapeOf = (n: FlowNode) => n.shape ?? "block";
-  const dx = to.x - from.x, dy = to.y - from.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len, uy = dy / len;
-  const trim = (n: FlowNode, sx: number, sy: number) => {
-    const [rx, ry] = nodeRadii(shapeOf(n), n.label, n.sub);
-    const t = 1 / Math.sqrt((sx / rx) ** 2 + (sy / ry) ** 2);
-    return Math.min(t, len * 0.42);
-  };
-  const s0 = trim(from, ux, uy), s1 = trim(to, ux, uy);
-  const a: Pt = { x: from.x + ux * s0, y: from.y + uy * s0 };
-  const b: Pt = { x: to.x - ux * s1, y: to.y - uy * s1 };
-  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-  const c: Pt = { x: mx - uy * bend * len, y: my + ux * bend * len };
-  // Point on the quadratic curve at t = 0.5 (for labels and the "blocked" marker).
-  const mid: Pt = { x: 0.25 * a.x + 0.5 * c.x + 0.25 * b.x, y: 0.25 * a.y + 0.5 * c.y + 0.25 * b.y };
-  return { a, b, c, mid };
-}
 
 /** Badges sit top-right of a node, or top-left if they would run off the stage. */
 function badgeX(x: number, rx: number, text: string, width: number) {
@@ -42,7 +20,6 @@ function badgeX(x: number, rx: number, text: string, width: number) {
   return right + w > width - 6 ? Math.max(6, x - rx * 0.5 - w) : right;
 }
 
-const pathD = (a: Pt, c: Pt, b: Pt) => `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${c.x.toFixed(1)},${c.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
 
 export function FlowPlayer({ flow }: { flow: Flow }) {
   const [step, setStep] = useState(0);
@@ -192,14 +169,19 @@ export function FlowPlayer({ flow }: { flow: Flow }) {
                   );
                 })}
 
+                {/* components that aren't on stage (yet, or any more) leave a faint footprint */}
+                {flow.nodes.filter((n) => !shown.has(n.id)).map((n) => (
+                  <g key={`ghost-${n.id}`} className="node-ghost" aria-hidden>
+                    <IsoNode n={n} />
+                  </g>
+                ))}
+
                 {flow.nodes.filter((n) => shown.has(n.id)).map((n) => {
                   const isFocused = !!focus?.has(n.id);
                   const dim = !!focus && !isFocused;
                   return (
                     <g key={n.id} className={`node-wrap ${justAdded.has(n.id) ? "node-enter" : ""} ${dim ? "node-dim" : ""}`}>
-                      {(n.shape ?? "block") === "chip"
-                        ? <IsoChip {...n} focused={isFocused} />
-                        : <IsoBlock {...n} focused={isFocused} />}
+                      <IsoNode n={n} focused={isFocused} />
                     </g>
                   );
                 })}
@@ -220,7 +202,7 @@ export function FlowPlayer({ flow }: { flow: Flow }) {
                 {Object.entries(current.badges ?? {}).map(([id, text]) => {
                   const n = byId[id];
                   if (!n || !shown.has(id)) return null;
-                  const [rx, ry] = nodeRadii(n.shape ?? "block", n.label, n.sub);
+                  const [rx, ry] = nodeRadii(n);
                   const danger = /✕|denied|blocked|invisible|refused|0 rows|leak/i.test(text) && !/0 leaks/i.test(text);
                   const ok = /✓/.test(text);
                   return (
