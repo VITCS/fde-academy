@@ -78,10 +78,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-05-mcp-erp-bridge",
     minutes: 270,
   },
-  ...Array.from({ length: 7 }, (_, i): ProjectMeta => ({
-    number: i + 6,
-    slug: `project-${i + 6}`,
-    title: `Project ${i + 6}`,
+  {
+    number: 6,
+    slug: "deterministic-pii-unmasking-proxy",
+    title: "Deterministic PII Unmasking Proxy",
+    summary:
+      "Middleware swapping SSNs and credit cards for UUIDs pre-inference and restoring them post-generation, with immutable audit logs.",
+    shows: "You satisfy strict compliance teams without breaking the model's reasoning.",
+    tags: ["PII", "Tokenization", "AES-GCM", "Audit chain", "Streaming", "Python"],
+    status: "live",
+    dir: "06-pii-proxy",
+    repo: "fde-06-pii-unmasking-proxy",
+    minutes: 240,
+  },
+  ...Array.from({ length: 6 }, (_, i): ProjectMeta => ({
+    number: i + 7,
+    slug: `project-${i + 7}`,
+    title: `Project ${i + 7}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],

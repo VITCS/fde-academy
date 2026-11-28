@@ -11,7 +11,8 @@
     "export:02": "node scripts/export-project.mjs 02-airgapped-helm-deployer fde-02-airgapped-helm-deployer",
     "export:03": "node scripts/export-project.mjs 03-legacy-ingestor fde-03-legacy-ingestor",
     "export:04": "node scripts/export-project.mjs 04-secure-rag fde-04-row-level-secure-rag",
-    "export:05": "node scripts/export-project.mjs 05-mcp-erp-bridge fde-05-mcp-erp-bridge"
+    "export:05": "node scripts/export-project.mjs 05-mcp-erp-bridge fde-05-mcp-erp-bridge",
+    "export:06": "node scripts/export-project.mjs 06-pii-proxy fde-06-pii-unmasking-proxy"
   },
   "dependencies": {
     "next": "16.4.6",

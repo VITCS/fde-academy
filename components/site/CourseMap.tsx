@@ -9,6 +9,7 @@ const look: Record<number, { short: string; icon: IconName; tone: Tone }> = {
   3: { short: "Legacy data", icon: "scan", tone: "orange" },
   4: { short: "Secure RAG", icon: "shieldCheck", tone: "green" },
   5: { short: "ERP bridge", icon: "network", tone: "blue" },
+  6: { short: "PII proxy", icon: "shield", tone: "rose" },
 };
 
 export function CourseMap({ projects }: { projects: ProjectMeta[] }) {

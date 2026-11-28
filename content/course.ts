@@ -6,6 +6,7 @@ import { toc as toc02 } from "./tutorials/project-02";
 import { toc as toc03 } from "./tutorials/project-03";
 import { toc as toc04 } from "./tutorials/project-04";
 import { toc as toc05 } from "./tutorials/project-05";
+import { toc as toc06 } from "./tutorials/project-06";
 
 const tocs: Record<string, { id: string; label: string }[]> = {
   "enterprise-sso-agent-delegation-broker": toc01,
@@ -13,6 +14,7 @@ const tocs: Record<string, { id: string; label: string }[]> = {
   "unstructured-legacy-ingestor": toc03,
   "row-level-secure-rag-engine": toc04,
   "raw-mcp-to-erp-bridge": toc05,
+  "deterministic-pii-unmasking-proxy": toc06,
 };
 
 export interface CourseEntry {
