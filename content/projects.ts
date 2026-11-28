@@ -117,10 +117,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-08-local-triage-node",
     minutes: 240,
   },
-  ...Array.from({ length: 4 }, (_, i): ProjectMeta => ({
-    number: i + 9,
-    slug: `project-${i + 9}`,
-    title: `Project ${i + 9}`,
+  {
+    number: 9,
+    slug: "department-level-finops-roi-dashboard",
+    title: "Department-Level FinOps & ROI Dashboard",
+    summary:
+      "A telemetry pipeline attributing exact token spend, API costs and time saved to each customer team, to prove product value with numbers a CFO trusts.",
+    shows: "You prevent enterprise churn by quantifying ROI in the customer's own metrics.",
+    tags: ["OpenTelemetry", "FinOps", "Difference-in-differences", "Bootstrap", "Exact money", "Python"],
+    status: "live",
+    dir: "09-finops-roi",
+    repo: "fde-09-finops-roi-dashboard",
+    minutes: 240,
+  },
+  ...Array.from({ length: 3 }, (_, i): ProjectMeta => ({
+    number: i + 10,
+    slug: `project-${i + 10}`,
+    title: `Project ${i + 10}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],

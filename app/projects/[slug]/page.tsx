@@ -11,6 +11,7 @@ import Project05, { toc as toc05 } from "@/content/tutorials/project-05";
 import Project06, { toc as toc06 } from "@/content/tutorials/project-06";
 import Project07, { toc as toc07 } from "@/content/tutorials/project-07";
 import Project08, { toc as toc08 } from "@/content/tutorials/project-08";
+import Project09, { toc as toc09 } from "@/content/tutorials/project-09";
 import { FlowPlayer } from "@/components/flow/FlowPlayer";
 import { flowsBySlug } from "@/content/flows";
 import { ProgressScope, ProjectProgress, TocLink } from "@/components/site/Progress";
@@ -25,6 +26,7 @@ const tutorials = {
   "deterministic-pii-unmasking-proxy": { Component: Project06, toc: toc06 },
   "async-temporal-approval-gate": { Component: Project07, toc: toc07 },
   "local-quantized-triage-node": { Component: Project08, toc: toc08 },
+  "department-level-finops-roi-dashboard": { Component: Project09, toc: toc09 },
 } as const;
 
 

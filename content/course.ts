@@ -9,6 +9,7 @@ import { toc as toc05 } from "./tutorials/project-05";
 import { toc as toc06 } from "./tutorials/project-06";
 import { toc as toc07 } from "./tutorials/project-07";
 import { toc as toc08 } from "./tutorials/project-08";
+import { toc as toc09 } from "./tutorials/project-09";
 
 const tocs: Record<string, { id: string; label: string }[]> = {
   "enterprise-sso-agent-delegation-broker": toc01,
@@ -19,6 +20,7 @@ const tocs: Record<string, { id: string; label: string }[]> = {
   "deterministic-pii-unmasking-proxy": toc06,
   "async-temporal-approval-gate": toc07,
   "local-quantized-triage-node": toc08,
+  "department-level-finops-roi-dashboard": toc09,
 };
 
 export interface CourseEntry {

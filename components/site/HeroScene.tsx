@@ -20,6 +20,7 @@ const NODES: FlowNode[] = [
   { id: "slack", label: "Slack", sub: "approve · reject", icon: "laptop", tone: "mint", x: 586, y: 300, kind: "app" },
   { id: "proxy", label: "PII proxy", sub: "tokens, not SSNs", icon: "shield", tone: "rose", x: 568, y: 150, kind: "gate" },
   { id: "gpu", label: "Triage GPU", sub: "8B · 4-bit · offline", icon: "cpu", tone: "green", x: 372, y: 150, kind: "compute" },
+  { id: "roi", label: "ROI report", sub: "cost vs value", icon: "gauge", tone: "orange", x: 252, y: 64, kind: "app" },
   { id: "llm", label: "LLM", sub: "third-party model", icon: "sparkle", tone: "violet", x: 640, y: 44, kind: "model" },
 ];
 const EDGES = [
@@ -33,6 +34,7 @@ const EDGES = [
   { id: "proxy-llm", from: "proxy", to: "llm" },
   { id: "gpu-agent", from: "gpu", to: "agent" },
   { id: "gpu-proxy", from: "gpu", to: "proxy" },
+  { id: "agent-roi", from: "agent", to: "roi", bend: -0.2 },
 ];
 /** Which parts of the picture each project builds. "wall" lights up the network boundary. */
 const LIGHTS: Record<number, { nodes: string[]; edges: string[]; wall?: boolean }> = {
@@ -44,6 +46,7 @@ const LIGHTS: Record<number, { nodes: string[]; edges: string[]; wall?: boolean 
   6: { nodes: ["agent", "proxy", "llm"], edges: ["agent-proxy", "proxy-llm"] },
   7: { nodes: ["agent", "slack", "erp"], edges: ["agent-slack", "agent-erp"] },
   8: { nodes: ["gpu", "agent", "proxy", "llm"], edges: ["gpu-agent", "gpu-proxy", "proxy-llm"] },
+  9: { nodes: ["roi", "agent", "people"], edges: ["agent-roi"] },
 };
 
 export function HeroScene({ live }: { live: { number: number; slug: string; title: string }[] }) {

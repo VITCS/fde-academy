@@ -13,7 +13,10 @@ const globalForDb = globalThis as unknown as { fdeDb?: DatabaseSync };
 function open(): DatabaseSync {
   mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
-  db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 3000;");
+  // busy_timeout FIRST: several processes (build workers, a dev server) can open the file at
+  // once, and switching to WAL needs a lock. Without the timeout the build failed with
+  // "database is locked".
+  db.exec("PRAGMA busy_timeout = 10000; PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
   db.exec(`CREATE TABLE IF NOT EXISTS progress (
     user_id    TEXT NOT NULL,
     key        TEXT NOT NULL,          -- flow:<slug>  or  sec:<slug>:<sectionId>
