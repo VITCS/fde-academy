@@ -28,30 +28,49 @@ site.config.ts            site name + GitHub owner for clone links
 The tutorial pages read files from `projects/<dir>` **at build time**, so the
 code learners copy is always byte-for-byte the code in the repo.
 
-## Publish each project as its own GitHub repo
+## Publish the project code
+
+All projects live in one repo, [VITCS/fde-projects](https://github.com/VITCS/fde-projects), one folder each.
+The site's "View on GitHub" links and `git clone` instructions point there.
 
 ```bash
-npm run export:01   # refreshes ../fde-projects/fde-01-sso-agent-broker and public/downloads/01-sso-agent-broker.zip
-cd ../fde-projects/fde-01-sso-agent-broker
-git remote add origin git@github.com:<you>/fde-01-sso-agent-broker.git
-git push -u origin main
+npm run export:06   # refreshes ../fde-projects/fde-06-… (commits there) and public/downloads/06-….zip
+cd ../fde-projects && git push
 ```
 
-Then set your GitHub username so the "View on GitHub" and `git clone` instructions appear:
-
-```bash
-# .env.local (or your host's environment variables)
-NEXT_PUBLIC_GITHUB_OWNER=<you>
-```
+To point the links at a fork, set `NEXT_PUBLIC_GITHUB_OWNER=<owner>` at build time (an empty value hides them).
 
 ## Deploy
 
-- **Vercel:** import the repo, no extra settings. Add `NEXT_PUBLIC_GITHUB_OWNER` in Project → Settings → Environment Variables.
-- **Your own server:** `npm ci && npm run build && npm start` behind nginx or Caddy (Node 20+). Or `docker build` with the standard Next.js Dockerfile.
+- **Docker (your own server):** see [Deploy with Docker](#deploy-with-docker) below.
+- **Vercel:** import the repo; no extra settings needed.
 
 ## Add the next project
 
-1. Build the code in `projects/02-…/` with its own `package.json`, README and tests.
-2. Add a tutorial in `content/tutorials/project-02.tsx` (copy project-01 as a template).
+1. Build the code in `projects/07-…/` with its own README and tests.
+2. Add a tutorial in `content/tutorials/project-07.tsx` (+ `-data.ts`) and a walkthrough in `content/flows/project-07.ts`.
 3. Flip its entry in `content/projects.ts` to `status: "live"` with `dir` and `repo`.
-4. Register it in `app/projects/[slug]/page.tsx`, add an `export:02` script, and run it.
+4. Register it in `app/projects/[slug]/page.tsx`, `content/course.ts` and `content/flows/index.ts`, add an `export:07` script, and run it.
+
+## Deploy with Docker
+
+On any server with Docker and the Compose plugin:
+
+```bash
+git clone https://github.com/VITCS/fde-academy.git && cd fde-academy
+cp .env.example .env            # optional: PORT, NEXT_PUBLIC_GITHUB_OWNER, DOMAIN
+docker compose up -d --build    # → http://<server>:3000
+```
+
+With HTTPS (point your domain's DNS at the server and open ports 80 and 443 first):
+
+```bash
+DOMAIN=academy.example.com docker compose --profile https up -d --build
+```
+
+Caddy obtains and renews the certificate automatically. In this mode you can drop the
+`ports` mapping of `web` so the site is reachable only through Caddy.
+
+Update after pulling new commits: `git pull && docker compose up -d --build`.
+The image runs Next.js's standalone server as a non-root user on a read-only filesystem.
+

@@ -1,0 +1,23 @@
+# Keep the build context small and secret-free. Locally, projects/ is ~4 GB because of
+# node_modules, virtualenvs, models and generated data; none of that belongs in the image.
+.git
+.next
+node_modules
+npm-debug.log*
+.env*
+!.env.example
+.DS_Store
+*.log
+Dockerfile
+docker-compose.yml
+Caddyfile
+
+projects/**/node_modules
+projects/**/.venv
+projects/**/data
+projects/**/dist
+projects/**/.cache
+projects/**/.terraform
+projects/**/.keys
+projects/**/__pycache__
+projects/**/.pytest_cache
