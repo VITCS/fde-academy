@@ -47,6 +47,7 @@ const LIGHTS: Record<number, { nodes: string[]; edges: string[]; wall?: boolean 
   7: { nodes: ["agent", "slack", "erp"], edges: ["agent-slack", "agent-erp"] },
   8: { nodes: ["gpu", "agent", "proxy", "llm"], edges: ["gpu-agent", "gpu-proxy", "proxy-llm"] },
   9: { nodes: ["roi", "agent", "people"], edges: ["agent-roi"] },
+  10: { nodes: ["scans", "kb", "agent", "slack"], edges: ["scans-kb", "kb-agent"] },
 };
 
 export function HeroScene({ live }: { live: { number: number; slug: string; title: string }[] }) {

@@ -8,8 +8,9 @@ import { flow06 } from "./project-06";
 import { flow07 } from "./project-07";
 import { flow08 } from "./project-08";
 import { flow09 } from "./project-09";
+import { flow10 } from "./project-10";
 
 /** The interactive walkthrough for each live project, keyed by project slug. */
 export const flowsBySlug: Record<string, Flow> = Object.fromEntries(
-  [flow01, flow02, flow03, flow04, flow05, flow06, flow07, flow08, flow09].map((f) => [f.id, f]),
+  [flow01, flow02, flow03, flow04, flow05, flow06, flow07, flow08, flow09, flow10].map((f) => [f.id, f]),
 );

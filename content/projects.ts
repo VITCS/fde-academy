@@ -130,10 +130,23 @@ export const projects: ProjectMeta[] = [
     repo: "fde-09-finops-roi-dashboard",
     minutes: 240,
   },
-  ...Array.from({ length: 3 }, (_, i): ProjectMeta => ({
-    number: i + 10,
-    slug: `project-${i + 10}`,
-    title: `Project ${i + 10}`,
+  {
+    number: 10,
+    slug: "historical-shadow-replay-harness",
+    title: "Historical Shadow Replay Harness",
+    summary:
+      "A pipeline replaying 500 real, messy past customer support tickets through the agent in shadow mode to prove accuracy before launch.",
+    shows: "You prove the AI works on their data, not just on generic public benchmarks.",
+    tags: ["Shadow mode", "Evaluation", "LLM-as-judge", "Statistics", "Ollama", "Python"],
+    status: "live",
+    dir: "10-shadow-replay",
+    repo: "fde-10-shadow-replay-harness",
+    minutes: 240,
+  },
+  ...Array.from({ length: 2 }, (_, i): ProjectMeta => ({
+    number: i + 11,
+    slug: `project-${i + 11}`,
+    title: `Project ${i + 11}`,
     summary: "Coming soon. Each project ships with a full walkthrough and its own downloadable repo.",
     shows: "",
     tags: [],

@@ -12,6 +12,7 @@ import Project06, { toc as toc06 } from "@/content/tutorials/project-06";
 import Project07, { toc as toc07 } from "@/content/tutorials/project-07";
 import Project08, { toc as toc08 } from "@/content/tutorials/project-08";
 import Project09, { toc as toc09 } from "@/content/tutorials/project-09";
+import Project10, { toc as toc10 } from "@/content/tutorials/project-10";
 import { FlowPlayer } from "@/components/flow/FlowPlayer";
 import { flowsBySlug } from "@/content/flows";
 import { ProgressScope, ProjectProgress, TocLink } from "@/components/site/Progress";
@@ -27,6 +28,7 @@ const tutorials = {
   "async-temporal-approval-gate": { Component: Project07, toc: toc07 },
   "local-quantized-triage-node": { Component: Project08, toc: toc08 },
   "department-level-finops-roi-dashboard": { Component: Project09, toc: toc09 },
+  "historical-shadow-replay-harness": { Component: Project10, toc: toc10 },
 } as const;
 
 

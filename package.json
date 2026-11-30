@@ -15,7 +15,8 @@
     "export:06": "node scripts/export-project.mjs 06-pii-proxy fde-06-pii-unmasking-proxy",
     "export:07": "node scripts/export-project.mjs 07-approval-gate fde-07-approval-gate",
     "export:08": "node scripts/export-project.mjs 08-triage-node fde-08-local-triage-node",
-    "export:09": "node scripts/export-project.mjs 09-finops-roi fde-09-finops-roi-dashboard"
+    "export:09": "node scripts/export-project.mjs 09-finops-roi fde-09-finops-roi-dashboard",
+    "export:10": "node scripts/export-project.mjs 10-shadow-replay fde-10-shadow-replay-harness"
   },
   "dependencies": {
     "better-auth": "^1.7.28",

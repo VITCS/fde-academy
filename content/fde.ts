@@ -36,6 +36,7 @@ export const walls: Wall[] = [
   { project: 7, name: "Accountability", question: "A person must approve USD 50k.", demo: "The agent just does it", prod: "Durable Slack approval, survives crashes, one order" },
   { project: 8, name: "Data residency", question: "The data is too hot to move.", demo: "Send every ticket to a cloud model", prod: "An 8B model on their own GPU screens and triages first" },
   { project: 9, name: "Proof of value", question: "The CFO asks: is it worth it?", demo: "\"10,000 prompts this month!\"", prod: "Exact cost and measured time saved, per department" },
+  { project: 10, name: "Pre-launch proof", question: "Would it have handled OUR tickets?", demo: "\"92% on a public benchmark\"", prod: "Their last 500 tickets replayed in shadow mode, gated per category" },
 ];
 
 /** How each project looks across the site: a distinct shape and colour. */
@@ -49,5 +50,6 @@ export const projectLook: Record<number, { short: string; icon: IconName; tone: 
   7: { short: "Approval gate", icon: "clock", tone: "mint", kind: "app" },
   8: { short: "Triage GPU", icon: "cpu", tone: "green", kind: "compute" },
   9: { short: "ROI dashboard", icon: "gauge", tone: "orange", kind: "app" },
+  10: { short: "Shadow replay", icon: "archive", tone: "violet", kind: "records" },
 };
 export const soonLook = { short: "Coming soon", icon: "box" as IconName, tone: "slate" as Tone, kind: "service" as NodeKind };
